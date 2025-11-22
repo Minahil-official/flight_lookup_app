@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyTrack | Premium Flight Lookup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-orb orb-1"></div>
+    <div class="background-orb orb-2"></div>
+
+    <main class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-plane-departure"></i>
+                <h1>SkyTrack</h1>
+            </div>
+            <p class="subtitle">Real-time flight status at your fingertips</p>
+        </header>
+
+        <section class="search-section">
+            <form id="flight-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="flight-number" placeholder="Enter Flight Number (e.g., AA123)" required
+                        autocomplete="off">
+                </div>
+                <button type="submit" class="search-btn">
+                    <span>Search Flight</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </section>
+
+        <section id="result-section" class="result-section hidden">
+            <div class="flight-card">
+                <div class="card-header">
+                    <div class="airline-info">
+                        <span id="airline-name">Airline Name</span>
+                        <span id="flight-num-display" class="flight-badge">AA123</span>
+                    </div>
+                    <div id="flight-status" class="status-badge on-time">On Time</div>
+                </div>
+
+                <div class="route-display">
+                    <div class="location start">
+                        <h2 id="start-code">JFK</h2>
+                        <p id="start-city">New York</p>
+                        <div class="time-info">
+                            <span id="start-time">18:00</span>
+                            <span id="start-date">Oct 27</span>
+                            <span id="start-tz" class="tz-badge">EST</span>
+                        </div>
+                    </div>
+
+                    <div class="flight-path">
+                        <div class="path-line"></div>
+                        <i class="fa-solid fa-plane"></i>
+                        <div class="duration-info">
+                            <span id="flight-duration">8h 30m</span>
+                        </div>
+                    </div>
+
+                    <div class="location end">
+                        <h2 id="end-code">LHR</h2>
+                        <p id="end-city">London</p>
+                        <div class="time-info">
+                            <span id="end-time">06:00</span>
+                            <span id="end-date">Oct 28</span>
+                            <span id="end-tz" class="tz-badge">GMT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="loading-indicator" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Locating flight...</p>
+        </div>
+
+        <div id="error-message" class="error-message hidden">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <p id="error-text">Flight not found. Please check the number and try again.</p>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
